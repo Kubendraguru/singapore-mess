@@ -1,0 +1,9 @@
+node_modules/
+dist/
+server/node_modules/
+admin-mobile/node_modules/
+admin-mobile/.expo/
+admin-mobile/dist/
+.env
+server/.env
+*.local

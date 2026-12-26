@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: singapore-mess-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: TZ
+        value: Asia/Kolkata
+      - key: JWT_EXPIRES_IN
+        value: 12h
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: ADMIN_USERNAME
+        value: singapore-admin
+      - key: ADMIN_PASSWORD
+        sync: false

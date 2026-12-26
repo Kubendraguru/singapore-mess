@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "Singapore Mess Admin",
+    "slug": "singapore-mess-admin",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFF9EE"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.singaporemess.admin",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSPhotoLibraryUsageDescription": "Upload dish and gallery photos to Singapore Mess.",
+        "NSCameraUsageDescription": "Capture dish and gallery photos for Singapore Mess."
+      }
+    },
+    "android": {
+      "package": "com.singaporemess.admin",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFF9EE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-sharing",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "054b1288-b28f-45bd-8449-a180f9d0f47e"
+      }
+    },
+    "owner": "harish-23"
+  }
+}

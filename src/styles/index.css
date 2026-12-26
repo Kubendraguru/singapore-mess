@@ -1,0 +1,639 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url("../assets/fonts/sourceserif4.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 300 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/fonts/opensans.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("../assets/fonts/caveat.woff2") format("woff2");
+}
+
+:root {
+  --color-espresso: #21130F;
+  --color-deep-espresso: #180D0A;
+  --color-card-espresso: #302019;
+  --color-antique-gold: #B58A4A;
+  --color-soft-gold: #D1AD70;
+  --color-warm-ivory: #F2E8D8;
+  --color-muted-beige: #C8B9A5;
+  --color-border-bronze: #60432F;
+  --color-dark-overlay: rgba(24, 13, 10, 0.65);
+
+  --cream: var(--color-warm-ivory);
+  --ink: var(--color-espresso);
+  --gold: var(--color-antique-gold);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  min-height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background: var(--color-espresso);
+  color: var(--color-warm-ivory);
+  font-family: "Open Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body,
+#root {
+  min-height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--color-espresso);
+  color: var(--color-warm-ivory);
+  font-family: "Open Sans", system-ui, sans-serif;
+}
+
+html.menu-book-locked,
+body.menu-book-locked {
+  overflow: hidden !important;
+  height: 100% !important;
+  overscroll-behavior: none;
+}
+
+/* Realistic 3D floating ivory stone plinth for Interactive Menu preview */
+.stone-plinth {
+  position: relative;
+  background: linear-gradient(160deg, var(--color-warm-ivory) 0%, #E5D7C1 68%, #D4C2A6 100%);
+  border-radius: 12px;
+  border-top: 1px solid rgba(242, 232, 216, 0.85);
+  border-left: 1px solid rgba(242, 232, 216, 0.6);
+  box-shadow:
+    0 10px 0 var(--color-border-bronze),
+    0 14px 2px rgba(24, 13, 10, 0.28),
+    18px 28px 34px rgba(24, 13, 10, 0.45);
+}
+
+.font-display {
+  font-family: "Source Serif 4", Georgia, serif;
+}
+
+.font-script {
+  font-family: "Caveat", cursive;
+}
+
+/* Cinematic Luxury Restaurant Interior Backdrop for Menu Book */
+.dining-atmosphere {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  min-height: 100vh;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #100706;
+  background-image:
+    radial-gradient(64% 58% at 50% 45%, rgba(198, 154, 82, 0.18) 0%, rgba(53, 26, 18, 0.62) 48%, rgba(16, 7, 6, 0.98) 100%),
+    linear-gradient(160deg, #260d0b 0%, #1a0908 46%, #100706 100%);
+  background-size: cover;
+  background-position: center;
+}
+
+.atm-layer {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  will-change: transform;
+}
+
+/* Blurred luxury dining room columns, wainscoting & mahogany texture */
+.atm-room-architecture {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(16, 7, 6, 0.68) 0px,
+      rgba(16, 7, 6, 0.68) 54px,
+      rgba(53, 26, 18, 0.52) 56px,
+      rgba(38, 13, 11, 0.45) 130px,
+      rgba(198, 154, 82, 0.08) 132px,
+      rgba(16, 7, 6, 0.72) 135px
+    ),
+    radial-gradient(58% 64% at 18% 42%, rgba(226, 166, 91, 0.14), transparent 64%),
+    radial-gradient(58% 64% at 82% 44%, rgba(226, 166, 91, 0.14), transparent 64%),
+    linear-gradient(180deg, #100706 0%, #260d0b 48%, #351a12 80%, #100706 100%);
+  filter: blur(5px);
+  opacity: 0.92;
+}
+
+/* Soft recessed fine-dining arches & sconce bokeh in background */
+.atm-bokeh-sconce {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 224, 166, 0.72) 0%,
+    rgba(226, 166, 91, 0.42) 32%,
+    rgba(198, 154, 82, 0.14) 62%,
+    transparent 76%
+  );
+  filter: blur(9px);
+}
+
+/* Out-of-focus brass pendant lamps */
+.atm-pendant-fixture {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: blur(1.4px);
+}
+
+.atm-pendant-cord {
+  width: 2px;
+  background: linear-gradient(180deg, #100706, #351a12);
+}
+
+.atm-pendant-dome {
+  position: relative;
+  border-radius: 999px 999px 14px 14px;
+  background: linear-gradient(135deg, #c69a52 0%, #5e3819 48%, #231109 100%);
+  box-shadow:
+    inset 0 -3px 6px rgba(255, 224, 168, 0.55),
+    0 6px 18px rgba(16, 7, 6, 0.85);
+}
+
+.atm-pendant-glow {
+  position: absolute;
+  top: 72%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 232, 186, 0.86) 0%,
+    rgba(226, 166, 91, 0.42) 34%,
+    rgba(198, 154, 82, 0.12) 64%,
+    transparent 76%
+  );
+  filter: blur(16px);
+}
+
+/* Polished dark mahogany tabletop plane catching golden light below the book */
+.atm-mahogany-table {
+  position: absolute;
+  inset-inline: -4%;
+  bottom: -4%;
+  height: 36%;
+  background:
+    radial-gradient(52% 68% at 50% 18%, rgba(226, 166, 91, 0.24) 0%, rgba(198, 154, 82, 0.08) 42%, transparent 74%),
+    repeating-linear-gradient(
+      180deg,
+      rgba(53, 26, 18, 0.42) 0px,
+      rgba(16, 7, 6, 0.58) 3px,
+      rgba(38, 13, 11, 0.36) 7px
+    ),
+    linear-gradient(180deg, rgba(38, 13, 11, 0.15) 0%, #260d0b 26%, #160907 72%, #100706 100%);
+  border-top: 1px solid rgba(198, 154, 82, 0.12);
+  filter: blur(2px);
+}
+
+/* Upper golden spotlight behind the hanging display board */
+.atm-board-halo {
+  position: absolute;
+  left: 50%;
+  top: 25%;
+  width: min(84vw, 1180px);
+  height: min(46vh, 420px);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(226, 166, 91, 0.24) 0%,
+    rgba(198, 154, 82, 0.11) 44%,
+    rgba(53, 26, 18, 0.04) 68%,
+    transparent 80%
+  );
+  filter: blur(36px);
+}
+
+/* Center & lower warm spotlight beam + ambient aura around the Menu Book */
+.atm-spotlight-beam {
+  position: absolute;
+  left: 50%;
+  top: -6%;
+  width: min(72vw, 900px);
+  height: 98vh;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    rgba(226, 166, 91, 0.16) 0%,
+    rgba(198, 154, 82, 0.09) 52%,
+    rgba(53, 26, 18, 0.02) 88%,
+    transparent 100%
+  );
+  clip-path: polygon(37% 0%, 63% 0%, 90% 100%, 10% 100%);
+  filter: blur(40px);
+}
+
+.atm-center-halo {
+  position: absolute;
+  left: 50%;
+  top: 66%;
+  width: min(70vw, 760px);
+  height: min(54vh, 520px);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(226, 166, 91, 0.26) 0%,
+    rgba(198, 154, 82, 0.13) 38%,
+    rgba(53, 26, 18, 0.05) 64%,
+    transparent 78%
+  );
+  filter: blur(28px);
+}
+
+.dining-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    112% 94% at 50% 48%,
+    transparent 36%,
+    rgba(16, 7, 6, 0.52) 70%,
+    rgba(16, 7, 6, 0.88) 100%
+  );
+}
+
+.dust-mote {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 232, 186, 0.9), rgba(226, 166, 91, 0.35) 45%, rgba(198, 154, 82, 0));
+  box-shadow: 0 0 8px rgba(226, 166, 91, 0.45);
+}
+
+/* 3D Stage & Closed Book */
+.book-stage-3d {
+  perspective: 1650px;
+  perspective-origin: 50% 48%;
+}
+
+.book-float-wrap {
+  perspective: 1650px;
+  perspective-origin: 50% 48%;
+}
+
+.closed-book-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+}
+
+.closed-book-3d * {
+  transform-style: preserve-3d;
+}
+
+.closed-book-shadow {
+  position: absolute;
+  inset: 22px -16px -34px 16px;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at center, rgba(16, 7, 6, 0.88) 0%, rgba(16, 7, 6, 0.65) 55%, rgba(198, 154, 82, 0.14) 100%);
+  filter: blur(30px);
+  transform: translateZ(-44px);
+  transform-style: flat !important;
+  pointer-events: none;
+}
+
+/* Page block thickness planes */
+.pb-plane {
+  position: absolute;
+  pointer-events: none;
+}
+
+.pb-right {
+  right: -28px;
+  top: 6px;
+  width: 28px;
+  height: calc(100% - 12px);
+  transform-origin: left center;
+  transform: translateZ(-14px) rotateY(-90deg);
+  background:
+    linear-gradient(90deg, #21120a 0 4px, rgba(38, 17, 6, 0.26) 4px, rgba(38, 17, 6, 0.05) 70%, rgba(38, 17, 6, 0.2)),
+    repeating-linear-gradient(90deg, #f3e8d5 0 1.6px, #d5c1a3 1.6px 2.6px);
+}
+
+.pb-bottom {
+  left: 6px;
+  bottom: -28px;
+  width: calc(100% - 6px);
+  height: 28px;
+  transform-origin: top center;
+  transform: translateZ(-14px) rotateX(90deg);
+  background:
+    linear-gradient(180deg, #21120a 0 4px, rgba(38, 17, 6, 0.34) 4px, rgba(38, 17, 6, 0.08) 70%, rgba(38, 17, 6, 0.22)),
+    repeating-linear-gradient(180deg, #f3e8d5 0 1.6px, #d5c1a3 1.6px 2.6px);
+}
+
+.pb-top {
+  left: 6px;
+  top: -28px;
+  width: calc(100% - 6px);
+  height: 28px;
+  transform-origin: bottom center;
+  transform: translateZ(-14px) rotateX(-90deg);
+  background:
+    linear-gradient(0deg, #21120a 0 4px, rgba(38, 17, 6, 0.24) 4px, rgba(38, 17, 6, 0.06) 70%, rgba(38, 17, 6, 0.16)),
+    repeating-linear-gradient(0deg, #f3e8d5 0 1.6px, #d5c1a3 1.6px 2.6px);
+}
+
+.pb-spine {
+  left: -28px;
+  top: 0;
+  width: 28px;
+  height: 100%;
+  transform-origin: right center;
+  transform: translateZ(-14px) rotateY(90deg);
+  background: linear-gradient(90deg, #1b0e08, #3b2316 48%, #22120a);
+}
+
+.back-board {
+  position: absolute;
+  inset: 4px -4px -5px 0;
+  border-radius: 4px 12px 12px 4px;
+  background: linear-gradient(135deg, #2c160d, #190c07);
+  transform: translateZ(-14px);
+}
+
+.closed-inside-preview {
+  position: absolute;
+  inset: 6px 2px 6px 8px;
+  border-radius: 2px 8px 8px 2px;
+  background: linear-gradient(155deg, var(--color-espresso) 0%, var(--color-deep-espresso) 100%);
+  transform: translateZ(14.5px);
+  box-shadow: inset 12px 0 24px rgba(24, 13, 10, 0.55);
+  pointer-events: none;
+}
+
+.closed-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  transform-origin: left center;
+  transform: translateZ(16px) rotateY(0deg);
+  cursor: pointer;
+}
+
+.closed-cover-front {
+  position: absolute;
+  inset: 0;
+  transform-style: flat !important;
+  backface-visibility: hidden;
+  border-radius: 4px 12px 12px 4px;
+  background: var(--color-deep-espresso);
+  box-shadow:
+    inset 0 0 0 1.5px var(--color-border-bronze),
+    inset 0 0 44px rgba(24, 13, 10, 0.45),
+    0 12px 26px rgba(24, 13, 10, 0.55);
+}
+
+.closed-cover-back {
+  position: absolute;
+  inset: 0;
+  transform-style: flat !important;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  border-radius: 12px 4px 4px 12px;
+  background: var(--color-espresso);
+  box-shadow: inset 0 0 0 6px var(--color-deep-espresso);
+}
+
+.closed-cover-back-sheet {
+  position: absolute;
+  inset: 8px 0 8px 8px;
+  border-radius: 8px 0 0 8px;
+  background: linear-gradient(205deg, var(--color-espresso) 0%, var(--color-deep-espresso) 100%);
+  border: 1px solid var(--color-border-bronze);
+}
+
+.cover-hinge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 30px;
+  border-radius: 4px 0 0 4px;
+  background: linear-gradient(90deg, #160b06, #3d2417 55%, #1f1009);
+  box-shadow: inset -1px 0 0 rgba(255, 216, 166, 0.12);
+}
+
+.cover-hinge-rib {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(180deg, rgba(255, 224, 178, 0.28), rgba(201, 164, 106, 0.42) 50%, rgba(16, 8, 4, 0.55));
+}
+
+/* Open Menu Book 3D Stage */
+.open-book-shell {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.open-book-shadow {
+  position: absolute;
+  inset: 20px -10px -26px 10px;
+  border-radius: 18px;
+  background: rgba(14, 5, 1, 0.62);
+  filter: blur(28px);
+  transform: translateZ(-36px);
+  pointer-events: none;
+}
+
+.open-edge-board {
+  position: absolute;
+  inset: -4px -8px -6px -8px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--color-card-espresso), var(--color-deep-espresso));
+  box-shadow: 0 12px 24px rgba(24, 13, 10, 0.55);
+  transform: translateZ(-12px);
+  pointer-events: none;
+}
+
+.open-edge-pages-1 {
+  position: absolute;
+  inset: -2px -5px -4px -5px;
+  border-radius: 10px;
+  background: var(--color-border-bronze);
+  transform: translateZ(-8px);
+  pointer-events: none;
+}
+
+.open-edge-pages-2 {
+  position: absolute;
+  inset: -1px -2px -2px -2px;
+  border-radius: 9px;
+  background: var(--color-antique-gold);
+  transform: translateZ(-4px);
+  pointer-events: none;
+}
+
+/* Heritage Espresso & Antique Gold Menu Page Surface */
+.menu-page-sheet {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--color-espresso) 0%, var(--color-deep-espresso) 100%);
+  color: var(--color-warm-ivory);
+  user-select: none;
+}
+
+.menu-page-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid var(--color-border-bronze);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.menu-page-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(96, 67, 47, 0.45);
+  pointer-events: none;
+}
+
+/* Ornamental Antique Gold cartouche title pill */
+.menu-cartouche {
+  border: 1px solid var(--color-antique-gold);
+  background: linear-gradient(180deg, var(--color-card-espresso), var(--color-deep-espresso));
+  box-shadow:
+    inset 0 0 0 1px rgba(209, 173, 112, 0.14),
+    0 6px 16px rgba(24, 13, 10, 0.55);
+}
+
+/* Spine gutter shadows inside double-page spreads */
+.page-gutter-left {
+  box-shadow: inset -24px 0 34px -16px rgba(0, 0, 0, 0.72);
+}
+
+.page-gutter-right {
+  box-shadow: inset 24px 0 34px -16px rgba(0, 0, 0, 0.72);
+}
+
+/* Independent scrollable food area inside each menu page */
+.menu-food-scroll {
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(181, 138, 74, 0.45) transparent;
+}
+
+.menu-food-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.menu-food-scroll::-webkit-scrollbar-thumb {
+  background: rgba(181, 138, 74, 0.45);
+  border-radius: 9999px;
+}
+
+/* Override react-pageflip default cursor/shadow polish */
+.stf__parent {
+  margin: 0 auto;
+}
+
+.stf__item {
+  border-radius: 4px;
+  backface-visibility: hidden;
+}
+
+@media (max-width: 679px) {
+  .open-book-shell .stf__block {
+    touch-action: pan-y;
+  }
+
+  .open-book-shell .stf__item,
+  .menu-page-sheet {
+    will-change: transform;
+    transform: translateZ(0);
+    contain: layout paint;
+  }
+
+  /* Lighter backdrop & book shadows on mobile for silky 60fps page turns */
+  .open-book-shadow {
+    filter: blur(18px);
+  }
+
+  .atm-room-architecture {
+    filter: none;
+  }
+
+  .atm-board-halo,
+  .atm-spotlight-beam,
+  .atm-center-halo {
+    filter: blur(20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dust-mote {
+    display: none;
+  }
+}
+
+/* Dedicated 80mm thermal receipt print stylesheet (hides admin UI during print) */
+.print-receipt-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 4mm;
+  }
+
+  html,
+  body,
+  #root {
+    background: #ffffff !important;
+    color: #111111 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-receipt-root {
+    display: block !important;
+    width: 100% !important;
+    max-width: 74mm !important;
+    margin: 0 auto !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}
