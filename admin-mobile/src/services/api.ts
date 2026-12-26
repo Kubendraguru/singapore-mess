@@ -1,9 +1,9 @@
 import * as SecureStore from "expo-secure-store";
 
-export const DEFAULT_API_BASE_URL = "http://192.168.1.6:5000";
+export const DEFAULT_API_BASE_URL = "https://singapore-mess-api.onrender.com";
 
 const TOKEN_KEY = "singapore_mess_admin_token";
-const API_URL_KEY = "singapore_mess_api_base_url";
+const API_URL_KEY = "singapore_mess_api_base_url_v2";
 
 let cachedToken: string | null = null;
 let cachedBaseUrl: string = DEFAULT_API_BASE_URL;
