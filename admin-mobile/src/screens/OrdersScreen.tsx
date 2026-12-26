@@ -4,6 +4,7 @@ import {
   Alert,
   Image,
   Modal,
+  Platform,
   RefreshControl,
   ScrollView,
   StyleSheet,
@@ -29,6 +30,7 @@ import {
 } from "lucide-react-native";
 import {
   createAdminOrder,
+  deleteAdminOrder,
   fetchAdminFoods,
   fetchAdminOrders,
   fetchAdminTables,
@@ -363,6 +365,42 @@ export function OrdersScreen({
     } catch {
       // ignore
     }
+  };
+
+  const handleDeleteOrder = (ord: ApiOrder) => {
+    const runDelete = async () => {
+      try {
+        await deleteAdminOrder(ord._id);
+        await load(true);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : "Could not delete order";
+        if (Platform.OS === "web" && typeof window !== "undefined") {
+          window.alert(msg);
+        } else {
+          Alert.alert("Delete Failed", msg);
+        }
+      }
+    };
+
+    if (Platform.OS === "web" && typeof window !== "undefined") {
+      if (
+        window.confirm(
+          `Delete order ${ord.orderNumber} (${formatINR(ord.grandTotal)})?`
+        )
+      ) {
+        void runDelete();
+      }
+      return;
+    }
+
+    Alert.alert(
+      `Delete ${ord.orderNumber}?`,
+      `Removes this bill (${formatINR(ord.grandTotal)}) permanently and frees its table if unpaid.`,
+      [
+        { text: "Cancel", style: "cancel" },
+        { text: "Delete", style: "destructive", onPress: () => void runDelete() },
+      ]
+    );
   };
 
   return (
@@ -779,6 +817,13 @@ export function OrdersScreen({
                       onPress={() => onPrintOrder(ord)}
                       icon={<Printer size={13} color={THEME.ink} />}
                       style={{ paddingVertical: 7, paddingHorizontal: 12 }}
+                    />
+                    <OutlineButton
+                      title="Delete"
+                      danger
+                      onPress={() => handleDeleteOrder(ord)}
+                      icon={<Trash2 size={13} color={THEME.redText} />}
+                      style={{ paddingVertical: 7, paddingHorizontal: 11 }}
                     />
                   </View>
                 </View>

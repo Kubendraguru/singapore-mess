@@ -13,6 +13,7 @@ import {
   getOrderById,
   createOrder,
   updateOrderStatus,
+  deleteOrder,
 } from "../controllers/orderController.js";
 import {
   getAdminExpenses,
@@ -72,6 +73,7 @@ router.get("/orders", getAdminOrders);
 router.get("/orders/:id", getOrderById);
 router.post("/orders", createOrder);
 router.patch("/orders/:id", updateOrderStatus);
+router.delete("/orders/:id", deleteOrder);
 
 // Expense Management CRUD
 router.get("/expenses", getAdminExpenses);

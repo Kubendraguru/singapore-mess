@@ -506,3 +506,17 @@ export async function updateOrderStatus(req, res, next) {
     return next(err);
   }
 }
+
+export async function deleteOrder(req, res, next) {
+  try {
+    const order = await Order.findByIdAndDelete(req.params.id).lean();
+    if (!order) return res.status(404).json({ message: "Order not found" });
+
+    if (order.orderType === "Dine-in" && order.tableNumbers?.length) {
+      await syncTablesAfterOrderChange(order.tableNumbers, order.istDate);
+    }
+    return res.json({ message: `Deleted order ${order.orderNumber}`, id: req.params.id });
+  } catch (err) {
+    return next(err);
+  }
+}

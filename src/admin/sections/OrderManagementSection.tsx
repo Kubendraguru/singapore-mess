@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import {
   createAdminOrder,
+  deleteAdminOrder,
   fetchAdminFoods,
   fetchAdminOrders,
   fetchAdminTables,
@@ -65,6 +66,8 @@ export function OrderManagementSection({
   const [paymentMethod, setPaymentMethod] = useState<"Cash" | "UPI" | "Card">("Cash");
   const [paymentStatus, setPaymentStatus] = useState<"Paid" | "Pending">("Paid");
   const [submitting, setSubmitting] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<ApiOrder | null>(null);
+  const [deletingOrder, setDeletingOrder] = useState(false);
   const [idempotencyKey, setIdempotencyKey] = useState(() => `ord-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`);
   const [lastSavedOrder, setLastSavedOrder] = useState<ApiOrder | null>(null);
 
@@ -356,6 +359,21 @@ export function OrderManagementSection({
       await loadData();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not complete online order");
+    }
+  };
+
+  const handleConfirmDeleteOrder = async () => {
+    if (!deleteTarget) return;
+    setDeletingOrder(true);
+    setError(null);
+    try {
+      await deleteAdminOrder(deleteTarget._id);
+      setDeleteTarget(null);
+      await loadData();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not delete order");
+    } finally {
+      setDeletingOrder(false);
     }
   };
 
@@ -1003,6 +1021,14 @@ export function OrderManagementSection({
                             <Printer className="h-3 w-3" />
                             Print Bill
                           </button>
+                          <button
+                            type="button"
+                            onClick={() => setDeleteTarget(ord)}
+                            className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-rose-500/40 bg-rose-950/50 px-2.5 py-1 text-[10.5px] font-semibold text-rose-200 hover:bg-rose-900/60"
+                          >
+                            <Trash2 className="h-3 w-3" />
+                            Delete
+                          </button>
                         </div>
                       </td>
                     </tr>
@@ -1011,6 +1037,38 @@ export function OrderManagementSection({
               </table>
             </div>
           )}
+        </div>
+      )}
+
+      {deleteTarget && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-sm rounded-2xl border border-rose-500/45 bg-[var(--color-card-espresso)] p-6 shadow-2xl">
+            <h3 className="font-display text-lg font-black text-[var(--color-warm-ivory)]">
+              Delete Order {deleteTarget.orderNumber}?
+            </h3>
+            <p className="mt-2 text-xs text-[var(--color-muted-beige)]">
+              This permanently removes this bill (₹
+              {deleteTarget.grandTotal.toLocaleString("en-IN")}) from Orders,
+              Daily Accounts, and frees its table if unpaid.
+            </p>
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setDeleteTarget(null)}
+                className="cursor-pointer rounded-xl border border-[var(--color-border-bronze)] px-4 py-2 text-xs font-semibold text-[var(--color-muted-beige)]"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={deletingOrder}
+                onClick={handleConfirmDeleteOrder}
+                className="cursor-pointer rounded-xl bg-rose-700 px-4 py-2 text-xs font-extrabold text-white uppercase hover:bg-rose-600 disabled:opacity-60"
+              >
+                {deletingOrder ? "Deleting..." : "Delete Order"}
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

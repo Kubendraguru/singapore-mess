@@ -1,3 +1,4 @@
+import { Platform } from "react-native";
 import * as SecureStore from "expo-secure-store";
 
 export const DEFAULT_API_BASE_URL = "https://singapore-mess-api.onrender.com";
@@ -8,15 +9,35 @@ const API_URL_KEY = "singapore_mess_api_base_url_v2";
 let cachedToken: string | null = null;
 let cachedBaseUrl: string = DEFAULT_API_BASE_URL;
 
+async function storageGet(key: string): Promise<string | null> {
+  if (Platform.OS === "web" && typeof window !== "undefined") {
+    return window.localStorage.getItem(key);
+  }
+  return SecureStore.getItemAsync(key);
+}
+
+async function storageSet(key: string, val: string): Promise<void> {
+  if (Platform.OS === "web" && typeof window !== "undefined") {
+    window.localStorage.setItem(key, val);
+    return;
+  }
+  await SecureStore.setItemAsync(key, val);
+}
+
+async function storageDel(key: string): Promise<void> {
+  if (Platform.OS === "web" && typeof window !== "undefined") {
+    window.localStorage.removeItem(key);
+    return;
+  }
+  await SecureStore.deleteItemAsync(key);
+}
+
 export async function hydrateSessionConfig(): Promise<{
   token: string | null;
   baseUrl: string;
 }> {
   try {
-    const [t, u] = await Promise.all([
-      SecureStore.getItemAsync(TOKEN_KEY),
-      SecureStore.getItemAsync(API_URL_KEY),
-    ]);
+    const [t, u] = await Promise.all([storageGet(TOKEN_KEY), storageGet(API_URL_KEY)]);
     cachedToken = t || null;
     if (u && u.trim()) {
       cachedBaseUrl = u.trim().replace(/\/+$/, "");
@@ -35,7 +56,7 @@ export async function setApiBaseUrl(url: string): Promise<string> {
   const clean = url.trim().replace(/\/+$/, "") || DEFAULT_API_BASE_URL;
   cachedBaseUrl = clean;
   try {
-    await SecureStore.setItemAsync(API_URL_KEY, clean);
+    await storageSet(API_URL_KEY, clean);
   } catch {
     // ignore
   }
@@ -45,7 +66,7 @@ export async function setApiBaseUrl(url: string): Promise<string> {
 export async function setStoredToken(token: string) {
   cachedToken = token;
   try {
-    await SecureStore.setItemAsync(TOKEN_KEY, token);
+    await storageSet(TOKEN_KEY, token);
   } catch {
     // ignore
   }
@@ -54,7 +75,7 @@ export async function setStoredToken(token: string) {
 export async function clearStoredToken() {
   cachedToken = null;
   try {
-    await SecureStore.deleteItemAsync(TOKEN_KEY);
+    await storageDel(TOKEN_KEY);
   } catch {
     // ignore
   }
@@ -520,6 +541,14 @@ export function updateAdminOrderStatus(
   return requestJson<{ order: ApiOrder }>(
     `/api/admin/orders/${id}`,
     { method: "PATCH", body: JSON.stringify(payload) },
+    true
+  );
+}
+
+export function deleteAdminOrder(id: string) {
+  return requestJson<{ message: string; id: string }>(
+    `/api/admin/orders/${id}`,
+    { method: "DELETE" },
     true
   );
 }

@@ -493,6 +493,14 @@ export function updateAdminOrderStatus(
   );
 }
 
+export function deleteAdminOrder(id: string) {
+  return requestJson<{ message: string; id: string }>(
+    `/api/admin/orders/${id}`,
+    { method: "DELETE" },
+    true
+  );
+}
+
 // Expense CRUD APIs
 export function fetchAdminExpenses(params?: {
   date?: string;
