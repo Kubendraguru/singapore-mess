@@ -31,7 +31,13 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/icon.png",
+      "name": "Singapore Mess Admin",
+      "shortName": "Singapore Mess",
+      "themeColor": "#F97316",
+      "backgroundColor": "#FFF9EE"
     },
     "plugins": [
       "expo-secure-store",
