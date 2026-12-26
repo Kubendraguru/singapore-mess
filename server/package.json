@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "node --watch index.js",
     "start": "node index.js",
+    "build": "echo Singapore Mess backend ready",
     "seed": "node seed/seedInitialData.js"
   },
   "dependencies": {
